@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@font-face { font-family: Archivo; src: url(./assets/Archivo-latin-var.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
+
+@theme inline {
+  --color-bg: var(--bg); --color-panel: var(--panel); --color-raised: var(--raised); --color-line: var(--line);
+  --color-ink: var(--ink); --color-soft: var(--soft); --color-accent: var(--accent); --color-on-accent: var(--on-accent);
+  --color-good: var(--good); --color-bad: var(--bad); --color-warn: var(--warn);
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; --font-display: Archivo, "Segoe UI", sans-serif;
+}
+:root, [data-theme=dark] { --bg:#0d1013; --panel:#14181d; --raised:#1d232a; --line:#2a323a; --ink:#eef1ee; --soft:#a0abae; --good:#3fbf8f; --bad:#ef7f72; --warn:#e8b04a; color-scheme: dark; }
+[data-theme=midnight] { --bg:#000; --panel:#0b0d10; --raised:#15191e; --line:#232a31; --ink:#eef1ee; --soft:#9ba6a9; --good:#3fbf8f; --bad:#ef7f72; --warn:#e8b04a; color-scheme: dark; }
+[data-theme=light] { --bg:#eff1ee; --panel:#fff; --raised:#f1f3f0; --line:#d5dad4; --ink:#161b1d; --soft:#566064; --good:#11754f; --bad:#b83a2c; --warn:#8a5a00; color-scheme: light; }
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body { background: var(--bg); color: var(--ink); font-size: 14.5px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow: hidden; user-select: none; }
+  input, textarea, .selectable { user-select: text; }
+  button { cursor: pointer; } button:disabled { cursor: default; }
+  h1, h2, h3, .display { font-family: var(--font-display); letter-spacing: -.012em; line-height: 1.15; text-wrap: balance; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  ::-webkit-scrollbar { width: 11px; height: 11px; } ::-webkit-scrollbar-thumb { background: var(--line); border-radius: 9px; border: 3px solid var(--bg); }
+  input[type=range] { accent-color: var(--accent); }
+}
+.num { font-variant-numeric: tabular-nums; }
+.field { background: var(--raised); border: 1px solid var(--line); border-radius: 9px; padding: .5rem .7rem; width: 100%; color: var(--ink); min-height: 40px; }
+.field:hover { border-color: color-mix(in oklab, var(--line), var(--ink) 25%); }
+
+/* The lamp: an answer that is chosen lights up in its category's colour. */
+.lamp { --c: var(--accent); border: 1px solid var(--line); background: var(--raised); color: var(--soft); border-radius: 10px; min-height: 42px; padding: 0 1rem; font-weight: 600; transition: background .16s, color .16s, box-shadow .2s, border-color .16s; }
+.lamp:hover:not(:disabled) { color: var(--ink); border-color: color-mix(in oklab, var(--c), var(--line) 45%); }
+.lamp[aria-pressed=true], .lamp[aria-checked=true] { background: color-mix(in oklab, var(--c) 30%, var(--panel)); border-color: var(--c); color: var(--ink); box-shadow: 0 0 0 1px var(--c), 0 0 18px -4px var(--c); }
+.lamp.no[aria-pressed=true] { background: var(--raised); border-color: var(--soft); box-shadow: 0 0 0 1px var(--soft); }
+.lamp.no[aria-pressed=true] { background: color-mix(in oklab, var(--soft) 22%, var(--panel)); }
+.lamp:disabled { opacity: .45; }
+[data-theme=light] .lamp:not(.no)[aria-pressed=true] { background: color-mix(in oklab, var(--c) 20%, white); }
+
+.day { position: relative; border-radius: 5px; aspect-ratio: 1; background: var(--raised); }
+.day[data-s=empty] { background: transparent; border: 1px dashed color-mix(in oklab, var(--soft), transparent 45%); }
+.day[data-s=na], .day[data-s=future] { background: transparent; }
+.day[data-s=na]::before { content: ""; position: absolute; inset: 0; margin: auto; width: 9px; height: 1.5px; background: var(--soft); opacity: .6; }
+.day[data-s=future] { opacity: .45; border: 1px solid var(--line); }
+.day[data-s=partial]::after { content: ""; position: absolute; right: 2px; top: 2px; width: 5px; height: 5px; border-radius: 9px; background: var(--ink); box-shadow: 0 0 0 1.5px var(--bg); }
+.day[data-today] { outline: 2px solid var(--accent); outline-offset: 1px; }
+button.day:hover:not(:disabled) { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: no-preference) { .rise { animation: rise .22s ease-out; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.recharts-surface:focus { outline: none; }
+
+@media print { html, body, #root { height: auto; } body { overflow: visible; background: #fff; } }
+body.printing { overflow: visible; } body.printing, body.printing #root { height: auto; }

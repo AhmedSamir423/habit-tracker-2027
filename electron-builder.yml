@@ -1,0 +1,9 @@
+appId: com.habittracker2027.app
+productName: Habit Tracker 2027
+copyright: Personal use
+directories: { output: .work, buildResources: build }
+files: [dist/**, dist-electron/**, package.json, "!node_modules/**"]
+electronLanguages: [en-GB, en-US]
+npmRebuild: false
+asar: true
+win: { target: dir, icon: build/icon.ico }

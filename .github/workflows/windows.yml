@@ -1,0 +1,19 @@
+# Tests the app and its installer on a clean Windows machine.
+name: Windows
+on: [push, workflow_dispatch]
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci
+      - run: npm test
+      # Downloads the installer tools into the cache used by installer/build.mjs.
+      - run: npx electron-builder --win nsis --x64 --publish never
+      - run: npm run dist
+      - shell: pwsh
+        run: ./tests/windows-smoke.ps1 -Setup (Get-ChildItem release/*Setup*.exe | Where-Object Name -like 'Habit-Tracker*').FullName
+      - uses: actions/upload-artifact@v4
+        with: { name: windows-build, path: "release/Habit-Tracker-2027-*" }
