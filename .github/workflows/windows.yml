@@ -10,6 +10,7 @@ jobs:
         with: { node-version: 24 }
       - run: npm ci
       - run: npm test
+      - run: npm run build
       # Downloads the installer tools into the cache used by installer/build.mjs.
       - run: npx electron-builder --win nsis --x64 --publish never
       - run: npm run dist
