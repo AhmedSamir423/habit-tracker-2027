@@ -29,12 +29,12 @@ VIAddVersionKey FileVersion "${VERSION}"
 VIAddVersionKey ProductVersion "${VERSION}"
 VIAddVersionKey LegalCopyright "Personal use"
 
-!define MUI_ICON "${ROOT}/build/icon.ico"
-!define MUI_UNICON "${ROOT}/build/icon.ico"
-!define MUI_WELCOMEFINISHPAGE_BITMAP "${ROOT}/installer/welcome.bmp"
-!define MUI_UNWELCOMEFINISHPAGE_BITMAP "${ROOT}/installer/welcome.bmp"
+!define MUI_ICON "${ROOT}${S}build${S}icon.ico"
+!define MUI_UNICON "${ROOT}${S}build${S}icon.ico"
+!define MUI_WELCOMEFINISHPAGE_BITMAP "${ROOT}${S}installer${S}welcome.bmp"
+!define MUI_UNWELCOMEFINISHPAGE_BITMAP "${ROOT}${S}installer${S}welcome.bmp"
 !define MUI_HEADERIMAGE
-!define MUI_HEADERIMAGE_BITMAP "${ROOT}/installer/header.bmp"
+!define MUI_HEADERIMAGE_BITMAP "${ROOT}${S}installer${S}header.bmp"
 !define MUI_HEADERIMAGE_RIGHT
 !define MUI_ABORTWARNING
 !define MUI_COMPONENTSPAGE_SMALLDESC
@@ -102,7 +102,7 @@ Section "${NAME} (required)" SecMain
   SectionIn RO
   SetShellVarContext current
   SetOutPath "$INSTDIR"
-  File /r "${APP}/*"
+  File /r "${APP}${S}*"
   WriteUninstaller "$INSTDIR\Uninstall ${NAME}.exe"
   CreateShortCut "$SMPROGRAMS\${NAME}.lnk" "$INSTDIR\${EXE}" "" "$INSTDIR\${EXE}" 0
   WinShell::SetLnkAUMI "$SMPROGRAMS\${NAME}.lnk" "${AUMID}"

@@ -13,7 +13,7 @@ const nsis = find('nsis-3.0.4.1', 'Include/MUI2.nsh'), plugins = path.join(find(
 fs.mkdirSync(path.join(root, 'release'), { recursive: true });
 const out = path.join(root, 'release', `Habit-Tracker-2027-Setup-${version}.exe`), def = (o) => Object.entries(o).map(([k, v]) => `-D${k}=${v}`);
 const start = (c, a, o = {}) => new Promise((ok, no) => spawn(c, a, { cwd: root, stdio: 'inherit', ...o }).on('error', no).on('exit', (n) => (n ? no(new Error(`${c} stopped with code ${n}`)) : ok())));
-const setup = start(process.platform === 'win32' ? path.join(nsis, 'Bin/makensis.exe') : path.join(nsis, 'linux/makensis'), ['-V2', '-WX', ...def({ ROOT: root, APP: app, OUT: out, VERSION: version, FILES: list, PLUGINS: plugins, SIZEKB: Math.round(size / 1024) }), path.join(root, 'installer/installer.nsi')], { env: { ...process.env, NSISDIR: nsis } });
+const setup = start(process.platform === 'win32' ? path.join(nsis, 'Bin/makensis.exe') : path.join(nsis, 'linux/makensis'), ['-V2', '-WX', ...def({ S: path.sep, ROOT: root, APP: app, OUT: out, VERSION: version, FILES: list, PLUGINS: plugins, SIZEKB: Math.round(size / 1024) }), path.join(root, 'installer/installer.nsi')], { env: { ...process.env, NSISDIR: nsis } });
 // Portable: the same files in a zip, with a marker so the app can say so in Settings.
 const p = path.join(root, '.work/portable', productName); fs.rmSync(path.dirname(p), { recursive: true, force: true }); fs.cpSync(app, p, { recursive: true });
 fs.writeFileSync(path.join(p, 'portable.txt'), 'Portable copy of Habit Tracker 2027.\r\nOpen "Habit Tracker 2027.exe". Records are kept in %APPDATA%\\Habit Tracker 2027.\r\n');
