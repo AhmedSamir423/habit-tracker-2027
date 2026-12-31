@@ -2,7 +2,19 @@
 
 An offline Windows desktop habit tracker for 2027. Electron, React, TypeScript, Tailwind, Recharts and SQLite (built into Electron, so there are no native add-ons).
 
-**To use it:** open `release/` and see [INSTALLATION_GUIDE.md](INSTALLATION_GUIDE.md) and [USER_GUIDE.md](USER_GUIDE.md).
+![Daily check-in](docs/images/checkin.png)
+
+## Download
+
+**[Get the newest version](https://github.com/AhmedSamir423/habit-tracker-2027/releases/latest)** for 64-bit Windows 10 or 11.
+
+1. Under **Assets**, click the file whose name contains **Setup**.
+2. Double-click it. If Windows shows a blue warning, choose **More info**, then **Run anyway**. The app has no paid digital signature, so Windows does not recognise it.
+3. Follow the steps. In the first-time setup, turn off anything you do not need.
+
+Your records stay on your own computer. The app has no account and does not use the internet.
+
+Help: [installation guide](INSTALLATION_GUIDE.md) and [user guide](USER_GUIDE.md).
 
 ## For development
 
